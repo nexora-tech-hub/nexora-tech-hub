@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="Nexora Tech Hub provides remote IT troubleshooting, independent buying advice, device SOP tutorials and practical technical training in Bangladesh.">
+  <title>Nexora Tech Hub | Technology Made Simple</title>
+  <style>
+    :root {
+      --navy:#101d35; --navy2:#172b4d; --blue:#1677df; --cyan:#27b6c7;
+      --ink:#17243a; --muted:#64748b; --line:#e4eaf2; --soft:#f4f8fc;
+      --white:#fff; --green:#159b62; --shadow:0 18px 50px rgba(16,29,53,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#dce8f8;font-size:13px;padding:8px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(228,234,242,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.02em;color:var(--navy);line-height:1}
+    .brand-mark{width:52px;height:52px;object-fit:contain;display:block;border-radius:10px;background:#fff}
+    .brand small{display:block;color:var(--blue);font-size:10px;letter-spacing:.22em;margin-top:5px}
+    .navlinks{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650;color:#40516b}
+    .navlinks a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;background:var(--blue);color:white;font-weight:750;border:1px solid var(--blue);box-shadow:0 9px 22px #1677df28;transition:.2s}
+    .btn:hover{transform:translateY(-2px);background:#0868ce}
+    .btn-outline{background:white;color:var(--navy);border-color:#d7e1ed;box-shadow:none}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 18%,#1f74d5 0,transparent 31%),linear-gradient(120deg,#0c1930,#142e53 68%,#0c2444);color:white;padding:88px 0 84px}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #8cc9ff26;border-radius:50%;right:-120px;bottom:-350px;box-shadow:0 0 0 45px #8cc9ff0c,0 0 0 90px #8cc9ff09}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #8fc4ff55;background:#ffffff0d;color:#bfe1ff;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.05;letter-spacing:-.045em;margin:20px 0 18px}
+    h1 span{color:#61b7ff}
+    .hero p{font-size:18px;color:#d5e2f3;max-width:650px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero .btn-outline{background:#ffffff10;color:white;border-color:#ffffff45}
+    .hero-note{margin-top:23px;color:#b6c9e2;font-size:13px}
+    .hero-card{background:linear-gradient(155deg,#ffffff18,#ffffff08);border:1px solid #ffffff35;border-radius:28px;padding:27px;box-shadow:0 25px 70px #0003;backdrop-filter:blur(10px)}
+    .orbit{height:180px;border-radius:20px;background:radial-gradient(circle at 50% 50%,#2c9bff45,transparent 58%),linear-gradient(145deg,#163c70,#0d1e38);display:grid;place-items:center;position:relative;overflow:hidden}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #70c6ff65;border-radius:50%;width:210px;height:90px;transform:rotate(-28deg)}
+    .orbit:after{transform:rotate(40deg);width:160px;height:120px}
+    .big-n{width:210px;height:150px;object-fit:contain;z-index:1;background:#fff;border-radius:18px;padding:8px}
+    .hero-card h3{margin:20px 0 6px;font-size:20px}
+    .hero-card p{font-size:14px;margin:0;color:#d1def0}
+    .quick-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+    .quick-points div{border-top:1px solid #ffffff2e;padding-top:12px;font-size:12px;color:#d7e5f7}
+    .quick-points strong{display:block;color:white;font-size:16px}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+    .kicker{font-size:12px;color:var(--blue);font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.035em;color:var(--navy);margin:10px 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .services{background:var(--soft)}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .service-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:0 8px 26px #18365a08}
+    .service-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#eaf4ff;color:var(--blue);font-size:23px;margin-bottom:17px}
+    .service-card h3{font-size:20px;margin:0 0 9px;color:var(--navy)}
+    .service-card p{color:var(--muted);font-size:14px;margin:0 0 15px}
+    .service-card ul{padding-left:19px;margin:0;color:#43536a;font-size:14px}
+    .service-card li{padding:3px 0}
+    .note-strip{margin-top:22px;background:#eaf4ff;border:1px solid #d5e9ff;padding:17px 20px;border-radius:15px;color:#34516f;font-size:14px}
+    .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .price-card{border:1px solid var(--line);border-radius:19px;padding:22px;background:white;display:flex;flex-direction:column}
+    .price-card.featured{border:2px solid var(--blue);box-shadow:var(--shadow);position:relative}
+    .popular{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:900}
+    .price-card h3{font-size:17px;line-height:1.3;margin:10px 0;color:var(--navy)}
+    .duration{color:var(--muted);font-size:13px}
+    .price{font-size:34px;font-weight:900;letter-spacing:-.04em;color:var(--navy);margin:14px 0}
+    .price small{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0}
+    .price-card p{font-size:13px;color:var(--muted);margin:0 0 18px;flex:1}
+    .price-card .btn{width:100%;padding:11px 12px;font-size:13px}
+    .training{background:linear-gradient(120deg,#f2f7fd,#fff)}
+    .training-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .training-panel{background:var(--navy);color:white;padding:30px;border-radius:25px;box-shadow:var(--shadow)}
+    .training-panel h3{font-size:24px;margin:0 0 12px}
+    .training-panel p{color:#d2dfef;font-size:14px}
+    .training-panel ul{padding-left:20px;color:#e7eff9;font-size:14px}
+    .training-panel li{padding:5px 0}
+    .steps{display:grid;gap:17px;margin-top:22px}
+    .step{display:flex;gap:14px;align-items:flex-start}
+    .step-num{width:34px;height:34px;flex:none;border-radius:11px;background:#eaf4ff;color:var(--blue);display:grid;place-items:center;font-weight:900}
+    .step strong{display:block;color:var(--navy)}
+    .step span{font-size:13px;color:var(--muted)}
+    .contact{background:var(--navy);color:white}
+    .contact h2{color:white}
+    .contact .section-head p{color:#c3d2e6}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+    .contact-card{background:#ffffff0d;border:1px solid #ffffff25;border-radius:22px;padding:26px}
+    .contact-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff1c}
+    .contact-item:last-child{border:0}
+    .contact-item .ci{width:38px;height:38px;flex:none;border-radius:12px;background:#ffffff15;display:grid;place-items:center}
+    .contact-item small{display:block;color:#a9bfd9;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+    .contact-item a,.contact-item span{font-size:14px;color:white;overflow-wrap:anywhere}
+    .contact-cta{background:linear-gradient(145deg,#1d78d4,#1452a0);border-radius:22px;padding:30px;display:flex;flex-direction:column;justify-content:center}
+    .contact-cta h3{font-size:26px;line-height:1.2;margin:0 0 12px}
+    .contact-cta p{color:#e0efff;font-size:14px;margin:0 0 22px}
+    .contact-cta .btn{background:white;color:var(--navy);border-color:white;box-shadow:none}
+    footer{background:#091426;color:#9eb0c8;padding:22px 0;font-size:12px}
+    footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .fineprint{font-size:12px;color:#91a2b8;margin-top:18px}
+    @media(max-width:850px){
+      .navlinks{display:none}.hero-grid,.training-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{padding:65px 0}.hero-card{max-width:520px}.pricing-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 28px,1120px)}.topbar .container{justify-content:center;text-align:center}
+      .nav{height:66px}.brand-mark{width:37px;height:37px}.hero{padding:54px 0}
+      .hero p{font-size:16px}.hero-card{padding:18px}.quick-points{grid-template-columns:1fr 1fr}
+      section{padding:62px 0}.cards,.pricing-grid{grid-template-columns:1fr}
+      .service-card{padding:22px}.contact-card,.contact-cta{padding:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Independent tech advice • Remote support • Practical learning</span><span>Uttara, Dhaka, Bangladesh</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Nexora Tech Hub home">
+        <img class="brand-mark" src="nexora-logo-mark.png" alt="Nexora Tech Hub logo"><span>NEXORA<small>TECH HUB</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#training">Training</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="https://wa.me/8801681689840?text=Hello%20Nexora%20Tech%20Hub%2C%20I%20need%20technical%20support." target="_blank" rel="noopener">WhatsApp Us ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your independent technology partner</div>
+          <h1>Technology<br><span>Made Simple.</span></h1>
+          <p>Make confident technology decisions, get practical troubleshooting guidance and build real-world IT skills—with clear advice and support that puts your needs first.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://wa.me/8801681689840?text=Hello%20Nexora%20Tech%20Hub%2C%20I%20would%20like%20to%20discuss%20a%20service." target="_blank" rel="noopener">Talk to a Tech Specialist ↗</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-note">Remote consultations via WhatsApp, Messenger or phone call. Service scope and fees confirmed before each session.</div>
+        </div>
+        <div class="hero-card">
+          <div class="orbit"><img class="big-n" src="nexora-logo-mark.png" alt="Nexora circuit N logo"></div>
+          <h3>Buy Smart. Fix Smart. Stay Connected.</h3>
+          <p>Independent guidance for everyday technology challenges—from choosing the right device to understanding how to use and troubleshoot it.</p>
+          <div class="quick-points">
+            <div><strong>01</strong>Honest advice</div><div><strong>02</strong>Clear pricing</div><div><strong>03</strong>Practical support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><div class="kicker">What we do</div><h2>Practical technology support, built around you.</h2><p>Whether you need help solving a problem, choosing a product or learning a technical process, Nexora Tech Hub is here to guide you.</p></div>
+        <div class="cards">
+          <article class="service-card">
+            <div class="service-icon">⌘</div><h3>01. Remote Troubleshooting & Technical Support</h3>
+            <p>Having trouble with a device? We help you understand the symptoms, narrow down possible causes and work through safe, step-by-step troubleshooting before you spend money on unnecessary repairs or parts.</p>
+            <ul><li>Desktop PCs, laptops, tablets and smartphones</li><li>Monitors, printers and interactive flat panels (IFP)</li><li>Routers, Wi-Fi, switches and network devices</li><li>Software, connectivity, configuration and common usage issues</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">◎</div><h3>02. Independent Buying Advice & Quote Review</h3>
+            <p>Not sure what to buy—or whether a shop quotation is right? We listen to your needs, budget and intended use, then help you compare suitable options and make an informed decision.</p>
+            <ul><li>PC, laptop, monitor and gadget buying guidance</li><li>Shop quotation and component compatibility checks</li><li>Specification comparison for your actual use case</li><li>Repair-versus-replace guidance and second-hand checks</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">▤</div><h3>03. Device Tutorials & SOP Guidance</h3>
+            <p>Need to understand how a device should be operated, configured or maintained? Get clear, practical sessions based on your device and workflow, with explanations you can refer to later.</p>
+            <ul><li>Desktop and laptop operating procedures</li><li>Interactive flat panel (IFP) operation and setup</li><li>Printer, CCTV and peripheral device basics</li><li>Router, network switch and IT product procedures</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">↗</div><h3>04. Practical Troubleshooting Training & Skill Development</h3>
+            <p>Build confidence in diagnosing common IT problems. Learn a structured approach to fault identification, safe checks and practical troubleshooting—whether you're a beginner or developing job-ready skills.</p>
+            <ul><li>Foundations of PC and laptop troubleshooting</li><li>Basic networking and connectivity diagnosis</li><li>Understanding symptoms, causes and solutions</li><li>Guided practice, learning plans and career direction</li></ul>
+          </article>
+        </div>
+        <div class="note-strip"><strong>Our approach:</strong> We provide remote consultation, diagnosis and guided support. Physical repairs, parts replacement and on-site work are not included unless separately agreed and confirmed.</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Transparent pricing</div><h2>Simple packages. Clear expectations.</h2><p>Choose the level of guidance you need. If your request falls outside these packages, contact us for a tailored quote.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><div class="popular">Quick assistance</div><h3>Quick Fault Triage / Quote Check</h3><div class="duration">20 minutes • Chat-based</div><div class="price">৳200</div><p>Initial fault assessment, shop quotation red flags, basic part compatibility checks or guidance to identify likely simple causes.</p><a class="btn btn-outline" href="https://wa.me/8801681689840?text=I%27m%20interested%20in%20the%20Quick%20Fault%20Triage%20%2F%20Quote%20Check%20(%E0%B3%B3200)." target="_blank" rel="noopener">Book this service</a></article>
+          <article class="price-card featured"><div class="popular">Most comprehensive</div><h3>Full Consultation / Buying Plan</h3><div class="duration">45 minutes • Call + written checklist</div><div class="price">৳500</div><p>In-depth buying guidance, budget-based comparisons, repair-versus-replace advice or structured troubleshooting with a follow-up checklist.</p><a class="btn" href="https://wa.me/8801681689840?text=I%27m%20interested%20in%20the%20Full%20Consultation%20%2F%20Buying%20Plan%20(%E0%B3%B3500)." target="_blank" rel="noopener">Book this service</a></article>
+          <article class="price-card"><div class="popular">Learn your device</div><h3>Device SOP / Tutorial Session</h3><div class="duration">30 minutes • Online</div><div class="price">৳300</div><p>A focused walkthrough of a device's operation, configuration, essential settings or standard operating procedure.</p><a class="btn btn-outline" href="https://wa.me/8801681689840?text=I%27m%20interested%20in%20a%20Device%20SOP%20%2F%20Tutorial%20Session%20(%E0%B3%B3300)." target="_blank" rel="noopener">Book this service</a></article>
+          <article class="price-card"><div class="popular">Build your skills</div><h3>Guided Troubleshooting Training</h3><div class="duration">60 minutes • Online</div><div class="price">৳700</div><p>One-to-one learning session covering a selected troubleshooting topic, practical diagnostic methods and a suggested next-step learning path.</p><a class="btn btn-outline" href="https://wa.me/8801681689840?text=I%27m%20interested%20in%20Guided%20Troubleshooting%20Training%20(%E0%B3%B3700)." target="_blank" rel="noopener">Book this service</a></article>
+        </div>
+        <p class="fineprint">Prices are introductory consultation rates in BDT. Additional time, specialist requests, group sessions or customized corporate training may be quoted separately. Payment instructions are shared privately after the service scope is agreed.</p>
+      </div>
+    </section>
+
+    <section class="training" id="training">
+      <div class="container training-grid">
+        <div>
+          <div class="kicker">Learn by understanding</div><h2>Turn technical curiosity into practical skills.</h2>
+          <p style="color:var(--muted)">Good troubleshooting is a process—not guesswork. Our guided sessions help you understand how to approach a problem, what to check first and how to make safer, better-informed decisions.</p>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div><strong>Tell us your goal</strong><span>Choose a device, topic or skill you want to learn.</span></div></div>
+            <div class="step"><div class="step-num">2</div><div><strong>Follow a structured session</strong><span>Learn the concepts and work through practical examples.</span></div></div>
+            <div class="step"><div class="step-num">3</div><div><strong>Build your next-step plan</strong><span>Leave with clearer methods and suggested areas to practise.</span></div></div>
+          </div>
+        </div>
+        <div class="training-panel">
+          <h3>Who can benefit?</h3><p>Sessions can be tailored to your current experience and learning objectives.</p>
+          <ul><li>Beginners exploring IT support</li><li>Students building practical technical confidence</li><li>New technicians strengthening troubleshooting fundamentals</li><li>Office users who want to understand their equipment</li></ul>
+          <a class="btn" href="https://wa.me/8801681689840?text=Hello%2C%20I%27d%20like%20to%20discuss%20technical%20training." target="_blank" rel="noopener">Discuss a learning session ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="kicker" style="color:#70c5ff">Let's talk technology</div><h2>Tell us what you need help with.</h2><p>Send a short description of your issue, device or buying requirements. We'll help identify the right service and confirm the fee before proceeding.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-item"><div class="ci">◉</div><div><small>Business</small><span>Nexora Tech Hub</span></div></div>
+            <div class="contact-item"><div class="ci">⌖</div><div><small>Address</small><span>Sector 8, Uttara, Dhaka, Bangladesh</span></div></div>
+            <div class="contact-item"><div class="ci">☎</div><div><small>Phone / WhatsApp</small><a href="https://wa.me/8801681689840" target="_blank" rel="noopener">+8801681689840</a></div></div>
+            <div class="contact-item"><div class="ci">✉</div><div><small>Email</small><a href="mailto:nexoratech.hub010@gmail.com">nexoratech.hub010@gmail.com</a></div></div>
+            <div class="contact-item"><div class="ci">f</div><div><small>Facebook</small><a href="https://www.facebook.com/share/1AHbgrtsgr/" target="_blank" rel="noopener">Visit Nexora Tech Hub on Facebook ↗</a></div></div>
+          </div>
+          <div class="contact-cta">
+            <h3>Need help choosing, fixing or understanding a device?</h3>
+            <p>Start with a free brief enquiry. Share your device model, the issue or your intended budget. A service fee applies only when you confirm a paid consultation.</p>
+            <a class="btn" href="https://wa.me/8801681689840?text=Hello%20Nexora%20Tech%20Hub%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+            <p style="font-size:12px;margin:16px 0 0;color:#d6e8fb">For your security, never share passwords, OTPs or banking credentials during a support session.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><span>© <span id="year">2026</span> Nexora Tech Hub. All rights reserved.</span><span>Technology Made Simple.</span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
